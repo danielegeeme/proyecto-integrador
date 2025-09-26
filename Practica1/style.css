@@ -1,0 +1,47 @@
+/* Estilo limpio y moderno con paleta monocromática café */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f3e5ab;      /* beige claro */
+    color: #3e2723;                 /* café muy oscuro */
+    margin: 0;
+    padding: 40px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #fcf8ee;           /* fondo más claro y elegante */
+}
+
+h1 {
+    font-size: 36px;
+    text-align: center;
+    color: #5d4037;                /* café intermedio */
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d7ccc8;
+    padding-bottom: 10px;
+}
+
+p {
+    font-size: 18px;
+    margin: 20px 0;
+    color: #4e342e;                /* café oscuro */
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: 30px;
+}
+
+li {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+/* Opcional: footer estilo simple */
+p:last-of-type {
+    text-align: center;
+    font-size: 14px;
+    color: #6d4c41;
+    margin-top: 40px;
+}

@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background-image: url("542723235_1082548634003577_4077077548095190480_n.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.box {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 450px;
+  height: auto;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.top-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.top-header span {
+  order: 1;         
+  color: #fff;
+  font-size: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.top-header header {
+  order: 2;         
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 80px;
+  padding: 0.5rem 2rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.input-field span {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.input-field .input {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  color: #fff;
+  width: 100%;
+  padding: 0.7rem 1.0rem;
+  outline: none;
+  background-image: none !important;
+}
+
+.input-field .input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-field .input::before,
+.input-field .input::after {
+  content: none !important;
+}
+
+.bx-user,
+.bx-lock,
+.bx-lock-alt,
+.bxs-user,
+.bxs-lock,
+.bxs-lock-alt {
+  display: none !important;
+}
+
+
+.input-field::after,
+.input-field .input::after {
+  display: none !important;
+  content: none !important;
+}
+
+.input-field i,
+.input-field .icon,
+.input-field [class*="bx-"],
+.input-field [class*="fa-"] {
+  display: none !important;
+}
+
+.input-field > i,
+.input-field > span.icon,
+.input-field > .user-icon,
+.input-field > .password-icon {
+  display: none !important;
+}
+
+.input-field .submit {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.8rem 1.2rem;
+  transition: 0.3s ease;
+}
+
+.input-field .submit:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.bottom .left,
+.bottom .rigth {
+  display: flex;
+  align-items: center;
+}
+
+.bottom label {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.bottom a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  text-decoration: underline;
+}
+
+.bottom input[type="checkbox"] {
+  accent-color: #fff;
+  margin-right: 0.5rem;
+}

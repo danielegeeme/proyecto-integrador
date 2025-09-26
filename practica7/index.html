@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App del Clima México</title>
+    <link rel="stylesheet" href="stylo7.css">
+</head>
+<body>
+    <!-- Partículas de clima -->
+    <div class="weather-particles" id="weatherParticles"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🌤️ Clima México</h1>
+        </header>
+
+        <!-- Sección de búsqueda -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="cityInput" placeholder="Buscar ciudad en México..." list="mexicanCities">
+                <button id="searchBtn" class="search-btn">
+                    <span>🔍</span>
+                </button>
+            </div>
+            
+            <!-- Lista de estados mexicanos -->
+            <datalist id="mexicanCities">
+                <option value="Aguascalientes">
+                <option value="Mexicali, Baja California">
+                <option value="La Paz, Baja California Sur">
+                <option value="Campeche">
+                <option value="Tuxtla Gutiérrez, Chiapas">
+                <option value="Chihuahua">
+                <option value="Saltillo, Coahuila">
+                <option value="Colima">
+                <option value="Durango">
+                <option value="Guanajuato">
+                <option value="Chilpancingo, Guerrero">
+                <option value="Pachuca, Hidalgo">
+                <option value="Guadalajara, Jalisco">
+                <option value="Toluca, Estado de México">
+                <option value="Morelia, Michoacán">
+                <option value="Cuernavaca, Morelos">
+                <option value="Tepic, Nayarit">
+                <option value="Monterrey, Nuevo León">
+                <option value="Oaxaca">
+                <option value="Puebla">
+                <option value="Querétaro">
+                <option value="Chetumal, Quintana Roo">
+                <option value="San Luis Potosí">
+                <option value="Culiacán, Sinaloa">
+                <option value="Hermosillo, Sonora">
+                <option value="Villahermosa, Tabasco">
+                <option value="Ciudad Victoria, Tamaulipas">
+                <option value="Tlaxcala">
+                <option value="Xalapa, Veracruz">
+                <option value="Mérida, Yucatán">
+                <option value="Zacatecas">
+                <option value="Ciudad de México">
+            </datalist>
+
+            <button id="locationBtn" class="location-btn">
+                <span>📍</span> Usar mi ubicación
+            </button>
+        </div>
+
+        <!-- Spinner de carga -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Obteniendo datos del clima...</p>
+        </div>
+
+        <!-- Tarjeta del clima -->
+        <div class="weather-card" id="weatherCard">
+            <div class="weather-header">
+                <div class="weather-header-content">
+                    <div>
+                        <h2 id="cityName">Ciudad</h2>
+                    </div>
+                    <div class="weather-icon" id="weatherIcon">🌤️</div>
+                </div>
+            </div>
+            
+            <div class="weather-main">
+                <div class="temperature">
+                    <span id="currentTemp">--</span>°
+                </div>
+                <div class="feels-like">
+                    Sensación térmica: <span id="feelsLike">--</span>°C
+                </div>
+                <div class="weather-description" id="weatherDescription">
+                    Descripción del clima
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-icon">💧</span>
+                    <div>
+                        <div class="detail-label">Humedad</div>
+                        <div class="detail-value" id="humidity">--%</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🌪️</span>
+                    <div>
+                        <div class="detail-label">Viento</div>
+                        <div class="detail-value" id="windSpeed">-- km/h</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">👁️</span>
+                    <div>
+                        <div class="detail-label">Visibilidad</div>
+                        <div class="detail-value" id="visibility">-- km</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-icon">🌡️</span>
+                    <div>
+                        <div class="detail-label">Presión</div>
+                        <div class="detail-value" id="pressure">-- hPa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div class="error-message" id="errorMessage">
+            <div class="error-icon">⚠️</div>
+            <h3>Oops! Algo salió mal</h3>
+            <p id="errorText">No se pudo obtener la información del clima.</p>
+            <button id="retryBtn" class="retry-btn">Intentar de nuevo</button>
+        </div>
+    </div>
+
+    <script src="script7.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenFlow - Encuentra tu Paz Interior</title>
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style5.css">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-teal-600">ZenFlow</div>
+            <ul class="hidden md:flex space-x-6 text-gray-700">
+                <li><a href="#caracteristicas" class="hover:text-teal-500 transition-colors duration-200">Características</a></li>
+                <li><a href="#testimonios" class="hover:text-teal-500 transition-colors duration-200">Testimonios</a></li>
+                <li><a href="#contacto" class="hover:text-teal-500 transition-colors duration-200">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="flex flex-col md:flex-row items-center justify-center min-h-screen px-6 py-16 text-center md:text-left fade-in">
+            <div class="md:w-1/2 md:pr-10 mb-8 md:mb-0">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-teal-800 mb-4 leading-tight">Encuentra la calma. Vive en el presente.</h1>
+                <p class="text-xl text-gray-600 mb-8">ZenFlow te guía en un viaje de paz interior. Medita, respira, relájate. Transforma tu vida, una respiración a la vez.</p>
+                <a href="#contacto" class="inline-block bg-teal-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-teal-700 transition-colors duration-200">Empezar ahora</a>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400/b4e1e0/016c68?text=ZenFlow+App" alt="ZenFlow app user interface" class="rounded-3xl shadow-2xl mx-auto md:w-3/4 w-full">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="caracteristicas" class="bg-white py-20 px-6">
+            <div class="container mx-auto text-center fade-in">
+                <h2 class="text-3xl font-bold text-gray-800 mb-10">Características que te calmarán</h2>
+                <div class="grid md:grid-cols-3 gap-10">
+                    <article class="p-8 bg-gray-50 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl text-teal-500 mb-4">🧘</div>
+                        <h3 class="text-xl font-semibold mb-2">Meditaciones guiadas</h3>
+                        <p class="text-gray-600">Amplia biblioteca de sesiones para ansiedad, sueño, concentración y más.</p>
+                    </article>
+                    <article class="p-8 bg-gray-50 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl text-teal-500 mb-4">🌬️</div>
+                        <h3 class="text-xl font-semibold mb-2">Ejercicios de respiración</h3>
+                        <p class="text-gray-600">Técnicas simples para calmar tu mente en cualquier momento.</p>
+                    </article>
+                    <article class="p-8 bg-gray-50 rounded-2xl shadow-md transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl text-teal-500 mb-4">🎵</div>
+                        <h3 class="text-xl font-semibold mb-2">Sonidos de la naturaleza</h3>
+                        <p class="text-gray-600">Relájate con el sonido de la lluvia, olas del mar o cantos de pájaros.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonios" class="py-20 px-6">
+            <div class="container mx-auto text-center fade-in">
+                <h2 class="text-3xl font-bold text-gray-800 mb-10">Lo que dicen nuestros usuarios</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <blockquote class="p-8 bg-white rounded-2xl shadow-lg">
+                        <p class="italic text-gray-700 mb-4">"ZenFlow ha cambiado mi rutina diaria. Me siento más centrado y menos estresado desde que empecé a usarla."</p>
+                        <cite class="font-semibold text-teal-600">- Sofía P.</cite>
+                    </blockquote>
+                    <blockquote class="p-8 bg-white rounded-2xl shadow-lg">
+                        <p class="italic text-gray-700 mb-4">"Las meditaciones para dormir son maravillosas. Por fin puedo conciliar el sueño sin dar vueltas."</p>
+                        <cite class="font-semibold text-teal-600">- Carlos M.</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contacto" class="bg-teal-700 text-white py-20 px-6">
+            <div class="container mx-auto fade-in">
+                <div class="md:w-3/4 lg:w-1/2 mx-auto text-center">
+                    <h2 class="text-3xl font-bold mb-4">Únete a nuestra comunidad</h2>
+                    <p class="mb-8">Suscríbete para recibir noticias, consejos de bienestar y promociones exclusivas.</p>
+                    <form id="contactForm" class="flex flex-col space-y-4">
+                        <input type="text" id="name" name="name" placeholder="Nombre completo" class="p-4 rounded-xl text-gray-800" required>
+                        <span class="error-message text-red-300 text-sm hidden"></span>
+                        <input type="email" id="email" name="email" placeholder="Correo electrónico" class="p-4 rounded-xl text-gray-800" required>
+                        <span class="error-message text-red-300 text-sm hidden"></span>
+                        <textarea id="message" name="message" placeholder="Tu mensaje" rows="4" class="p-4 rounded-xl text-gray-800" required></textarea>
+                        <span class="error-message text-red-300 text-sm hidden"></span>
+                        <button type="submit" class="btn-subscribe bg-white text-teal-700 font-bold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                            Suscríbete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 text-center py-6">
+        <p>&copy; 2024 ZenFlow. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Modal and Confetti Container -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-3xl font-bold text-teal-700 mb-4">¡Gracias por suscribirte!</h3>
+            <p class="text-gray-600">Te mantendremos al tanto de todas las novedades.</p>
+            <button onclick="hideModal()" class="mt-6 bg-teal-600 text-white py-2 px-6 rounded-full hover:bg-teal-700 transition-colors">Cerrar</button>
+        </div>
+    </div>
+    
+    <!-- Link to the JavaScript file -->
+    <script src="script5.js"></script>
+</body>
+</html>

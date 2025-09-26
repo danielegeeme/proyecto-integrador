@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador - Prácticas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚀 Proyecto Integrador</h1>
+            <p>Selecciona una práctica para explorar:</p>
+        </header>
+
+        <main class="menu-grid">
+            <!-- Práctica Introductoria -->
+            <div class="practice-card intro-card">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Práctica Introductoria</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Primer contacto: estructura básica de HTML y CSS. Fundamentos del desarrollo web.</p>
+                    <div class="card-footer">
+                        <span class="card-type">HTML + CSS</span>
+                        <a href="/Practica1/" class="btn-practice">Ver Práctica</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 1 - Login -->
+            <div class="practice-card login-card">
+                <div class="card-header">
+                    <div class="card-icon">🔐</div>
+                    <h3 class="card-title">Página con Login Fantástico</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Sistema de autenticación con diseño moderno y formularios interactivos.</p>
+                    <div class="card-footer">
+                        <span class="card-type">Formularios</span>
+                        <a href="/practica2/" class="btn-practice">Iniciar Sesión</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 2 - Tarjeta -->
+            <div class="practice-card card-card">
+                <div class="card-header">
+                    <div class="card-icon">💳</div>
+                    <h3 class="card-title">Tarjeta de Presentación</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Tarjeta de presentación con estilos personalizados y diseño elegante.</p>
+                    <div class="card-footer">
+                        <span class="card-type">CSS Design</span>
+                        <a href="/practica3/" class="btn-practice">Ver Tarjeta</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 3 - Piedra Papel Tijeras -->
+            <div class="practice-card game-card">
+                <div class="card-header">
+                    <div class="card-icon">✂️</div>
+                    <h3 class="card-title">Piedra, Papel o Tijeras</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Juego clásico con JavaScript. Lógica de programación y manejo de eventos.</p>
+                    <div class="card-footer">
+                        <span class="card-type">JavaScript Game</span>
+                        <a href="/practica4/" class="btn-practice">¡Jugar!</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 4 - Formulario -->
+            <div class="practice-card form-card">
+                <div class="card-header">
+                    <div class="card-icon">📝</div>
+                    <h3 class="card-title">Formulario Interactivo</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Página con formulario interactivo y validación en tiempo real.</p>
+                    <div class="card-footer">
+                        <span class="card-type">Validación JS</span>
+                        <a href="/practica5/" class="btn-practice">Completar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 5 - Juego de Memoria -->
+            <div class="practice-card memory-card">
+                <div class="card-header">
+                    <div class="card-icon">🧠</div>
+                    <h3 class="card-title">Juego de Memoria</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Juego de memoria con cartas. Desafía tu mente y mejora tu concentración.</p>
+                    <div class="card-footer">
+                        <span class="card-type">Memory Game</span>
+                        <a href="/practica6/" class="btn-practice">Memorizar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 6 - Clima -->
+            <div class="practice-card weather-card">
+                <div class="card-header">
+                    <div class="card-icon">🌤️</div>
+                    <h3 class="card-title">Aplicación del Clima</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Consulta el clima actual y pronóstico. Trabajo con APIs meteorológicas.</p>
+                    <div class="card-footer">
+                        <span class="card-type">API Weather</span>
+                        <a href="/practica7/" class="btn-practice">Ver Clima</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Práctica 8 - Dino -->
+            <div class="practice-card dino-card">
+                <div class="card-header">
+                    <div class="card-icon">🦕</div>
+                    <h3 class="card-title">Juego del Dinosaurio</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-description">Recrea el famoso juego de Chrome. Animaciones y detección de colisiones.</p>
+                    <div class="card-footer">
+                        <span class="card-type">Canvas Game</span>
+                        <a href="/practica8/" class="btn-practice">¡Saltar!</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💻 Desarrollo Web - Proyecto Integrador</p>
+            <p>🎓 8 Prácticas funcionando con Node.js</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efectos interactivos para las tarjetas
+        document.querySelectorAll('.practice-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Mensaje de bienvenida
+        console.log('🚀 Proyecto Integrador cargado correctamente!');
+        console.log('📱 Navega por todas las 8 prácticas desde este menú');
+    </script>
+</body>
+</html>

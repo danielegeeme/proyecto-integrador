@@ -1,0 +1,506 @@
+/* ===== RESET Y CONFIGURACIÓN GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+    animation: fadeInDown 1s ease-out;
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+/* ===== GRID DE PRÁCTICAS ===== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    flex: 1;
+    margin-bottom: 40px;
+}
+
+/* ===== TARJETAS DE PRÁCTICAS ESTILO CARTAS ===== */
+.practice-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-radius: 15px;
+    padding: 0;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.4s ease;
+    border: 2px solid #e9ecef;
+    animation: fadeInUp 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto de brillo en hover */
+.practice-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: transform 0.6s;
+    transform: rotate(45deg) translate(-100%, -100%);
+}
+
+.practice-card:hover::before {
+    transform: rotate(45deg) translate(100%, 100%);
+}
+
+/* Header de la carta */
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 80px;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.card-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Contenido de la carta */
+.card-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-description {
+    font-size: 1rem;
+    color: #495057;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #e9ecef;
+}
+
+.card-type {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Hover effects */
+.practice-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    border-color: #667eea;
+}
+
+/* ===== DISEÑOS TEMÁTICOS PARA CADA PRÁCTICA ===== */
+
+/* Práctica Introductoria - Tema Libro */
+.intro-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-left: 5px solid #f39c12;
+}
+
+.intro-card .card-header {
+    background: rgba(255,255,255,0.9);
+    color: #2c3e50;
+}
+
+/* Práctica Login - Tema Seguridad */
+.login-card {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    border: 2px solid #27ae60;
+}
+
+.login-card .card-header {
+    background: rgba(39, 174, 96, 0.9);
+    color: white;
+}
+
+.login-card .card-body {
+    color: white;
+}
+
+/* Práctica Tarjeta - Tema Elegante */
+.card-card {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border: 2px solid #e67e22;
+    transform: perspective(1000px) rotateX(5deg);
+}
+
+.card-card .card-header {
+    background: rgba(230, 126, 34, 0.9);
+    color: white;
+}
+
+.card-card:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+}
+
+/* Práctica Juego - Tema Lúdico */
+.game-card {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    border: 3px dashed #e74c3c;
+    animation: gameCardPulse 2s infinite;
+}
+
+.game-card .card-header {
+    background: rgba(231, 76, 60, 0.9);
+    color: white;
+}
+
+@keyframes gameCardPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+}
+
+/* Práctica Formulario - Tema Profesional */
+.form-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #3498db;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-card::after {
+    content: '📋';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 4rem;
+    opacity: 0.1;
+    transform: rotate(15deg);
+}
+
+.form-card .card-header {
+    background: rgba(52, 152, 219, 0.9);
+    color: white;
+}
+
+/* Práctica Memoria - Tema Mental */
+.memory-card {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    border: 2px solid #9b59b6;
+    position: relative;
+}
+
+.memory-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(155, 89, 182, 0.1) 0%, transparent 70%);
+}
+
+.memory-card .card-header {
+    background: rgba(155, 89, 182, 0.9);
+    color: white;
+}
+
+/* Práctica Clima - Tema Meteorológico */
+.weather-card {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    border: 2px solid #00b894;
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-card::before {
+    content: '☁️';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 3rem;
+    opacity: 0.2;
+    animation: float 3s ease-in-out infinite;
+}
+
+.weather-card .card-header {
+    background: rgba(0, 184, 148, 0.9);
+    color: white;
+}
+
+.weather-card .card-body {
+    color: white;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Práctica Dino - Tema Prehistórico */
+.dino-card {
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+    border: 3px solid #fdcb6e;
+    position: relative;
+}
+
+.dino-card::after {
+    content: '🌵';
+    position: absolute;
+    bottom: -10px;
+    right: -5px;
+    font-size: 2rem;
+    opacity: 0.3;
+}
+
+.dino-card .card-header {
+    background: rgba(253, 203, 110, 0.9);
+    color: #2d3436;
+}
+
+.dino-card:hover {
+    animation: dinoJump 0.6s ease-out;
+}
+
+@keyframes dinoJump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ===== EFECTOS ESPECÍFICOS PARA BOTONES ===== */
+.login-card .btn-practice {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.card-card .btn-practice {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+}
+
+.game-card .btn-practice {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    animation: buttonPulse 1.5s infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.form-card .btn-practice {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.memory-card .btn-practice {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.weather-card .btn-practice {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+}
+
+.dino-card .btn-practice {
+    background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+    color: #2d3436;
+}
+
+/* ===== BOTONES ===== */
+.btn-practice {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-practice:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.btn-practice:active {
+    transform: translateY(0);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    color: white;
+    opacity: 0.8;
+    font-size: 1rem;
+    margin-top: auto;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .header p {
+        font-size: 1.1rem;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .practice-card {
+        padding: 20px;
+    }
+    
+    .card-icon {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .practice-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .practice-card p {
+        font-size: 1rem;
+    }
+}
+
+/* ===== ESTILOS PARA PÁGINAS INTERNAS ===== */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.back-button:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== UTILIDADES ===== */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.fade-in {
+    animation: fadeInUp 0.8s ease-out;
+}

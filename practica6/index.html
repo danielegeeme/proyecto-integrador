@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Memory Challenge</title>
+    <!-- Enlace al archivo de estilos CSS -->
+    <link rel="stylesheet" href="diseñoCartas.css">
+</head>
+<body>
+    <header class="casino-header">
+        <h1>Apuesta por la Memoria</h1>
+        <p>Encuentra las parejas y gana el jackpot.</p>
+    </header>
+
+    <main>
+        <div class="status-panel">
+            <div class="status-item">
+                <span class="status-label">Nivel:</span>
+                <span id="level">1</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Tiempo:</span>
+                <span id="timer">00:00</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Intentos:</span>
+                <span id="attempts">0</span>
+            </div>
+        </div>
+
+        <!-- El tablero de juego, donde se insertarán las cartas con JavaScript -->
+        <section class="game-board" id="game-board"></section>
+        
+        <div class="controls">
+            <button id="reset-button">Reiniciar Partida</button>
+        </div>
+    </main>
+
+    <!-- Modal de victoria, inicialmente oculto -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">¡Jackpot de Memoria!</h2>
+            <p id="modal-message">Has encontrado todas las parejas.</p>
+            <p>Tiempo total: <span id="final-time"></span></p>
+            <p>Intentos totales: <span id="final-attempts"></span></p>
+            <button onclick="closeModal()">Continuar</button>
+        </div>
+    </div>
+    
+    <!-- Enlace al archivo de JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

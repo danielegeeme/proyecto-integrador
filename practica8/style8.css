@@ -1,0 +1,716 @@
+/* Reset y fuentes base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(45deg, #1a0d1a, #2d1b2d, #1a0d1a);
+    background-size: 400% 400%;
+    animation: caveAmbiance 8s ease-in-out infinite;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+@keyframes caveAmbiance {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Contenedor principal */
+.game-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header del juego */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 10px;
+    border: 3px solid #8B4513;
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.5);
+}
+
+.game-header h1 {
+    font-size: 24px;
+    color: #ff6b35;
+    text-shadow: 2px 2px 4px #000;
+    margin-bottom: 15px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 2px 2px 4px #000, 0 0 10px #ff6b35; }
+    to { text-shadow: 2px 2px 4px #000, 0 0 20px #ff6b35, 0 0 30px #ff6b35; }
+}
+
+.score-panel {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.score-item {
+    background: rgba(139, 69, 19, 0.3);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #8B4513;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.score-item .label {
+    color: #cccccc;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.score-item span:last-child {
+    color: #ff6b35;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* Área del juego */
+.game-area {
+    position: relative;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#gameCanvas {
+    background: linear-gradient(to bottom, #2d1b2d 0%, #1a0d1a 50%, #0d0d0d 100%);
+    border: 4px solid #8B4513;
+    border-radius: 10px;
+    box-shadow: 
+        0 0 30px rgba(139, 69, 19, 0.6),
+        inset 0 0 20px rgba(0, 0, 0, 0.8);
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+/* DISEÑO DE LA CALACA CÚBICA - Elementos para mostrar fuera del canvas */
+.skeleton-preview {
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Cabeza cúbica de la calaca */
+.skeleton-head {
+    position: relative;
+    width: 30px;
+    height: 25px;
+    background: #f8f8f8;
+    border: 2px solid #cccccc;
+    margin: 0 auto;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+.skeleton-head::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    background: #000;
+    box-shadow: 14px 0 0 #000;
+    border-radius: 1px;
+}
+
+.skeleton-head::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-bottom: 5px solid #000;
+}
+
+/* Boca con dientes */
+.skeleton-mouth {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 3px;
+    background: #000;
+}
+
+.skeleton-mouth::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1px;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    box-shadow: 2.5px 0 0 #fff, 5px 0 0 #fff, 7.5px 0 0 #fff, 10px 0 0 #fff, 12.5px 0 0 #fff;
+}
+
+/* Torso cúbico */
+.skeleton-torso {
+    width: 40px;
+    height: 35px;
+    background: #f0f0f0;
+    border: 2px solid #cccccc;
+    margin: 2px auto;
+    position: relative;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Costillas */
+.skeleton-torso::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    height: 1px;
+    background: #999;
+    box-shadow: 
+        0 6px 0 #999,
+        0 12px 0 #999,
+        0 18px 0 #999,
+        0 24px 0 #999;
+}
+
+/* Esternón */
+.skeleton-torso::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 30px;
+    background: #aaa;
+}
+
+/* Brazos */
+.skeleton-arm {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    top: 25px;
+}
+
+.skeleton-arm.left {
+    left: -12px;
+    animation: armSwing 1s infinite;
+}
+
+.skeleton-arm.right {
+    right: -12px;
+    animation: armSwing 1s infinite reverse;
+}
+
+@keyframes armSwing {
+    0%, 100% { transform: rotate(5deg); }
+    50% { transform: rotate(-5deg); }
+}
+
+/* Piernas */
+.skeleton-leg {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    bottom: -22px;
+}
+
+.skeleton-leg.left {
+    left: 5px;
+    animation: legWalk 1s infinite;
+}
+
+.skeleton-leg.right {
+    right: 5px;
+    animation: legWalk 1s infinite reverse;
+}
+
+@keyframes legWalk {
+    0%, 100% { transform: rotate(10deg); height: 20px; }
+    50% { transform: rotate(-10deg); height: 23px; }
+}
+
+/* Pies */
+.skeleton-foot {
+    position: absolute;
+    bottom: -5px;
+    width: 12px;
+    height: 5px;
+    background: #e0e0e0;
+    border: 1px solid #ccc;
+    left: -1px;
+}
+
+/* DISEÑO DE OBSTÁCULOS - Elementos de referencia visual */
+.obstacle-preview {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Roca cúbica */
+.rock-obstacle {
+    width: 30px;
+    height: 25px;
+    background: #404040;
+    border: 2px solid #2a2a2a;
+    position: relative;
+    margin-bottom: 10px;
+    box-shadow: inset 2px 2px 4px rgba(255,255,255,0.1), inset -2px -2px 4px rgba(0,0,0,0.3);
+}
+
+.rock-obstacle::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    background: #555;
+    border: 1px solid #333;
+}
+
+.rock-obstacle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 1px;
+    height: 20px;
+    background: #1a1a1a;
+    transform: rotate(25deg);
+    box-shadow: 10px -5px 0 #1a1a1a, -3px 8px 0 #1a1a1a;
+}
+
+/* Estalacmitas */
+.spike-obstacle {
+    width: 30px;
+    height: 25px;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.spike-obstacle::before,
+.spike-obstacle::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 25px solid #6d4423;
+    filter: drop-shadow(1px 0 0 #4a2f18);
+}
+
+.spike-obstacle::before {
+    left: 5px;
+}
+
+.spike-obstacle::after {
+    right: 5px;
+    border-bottom-height: 20px;
+    border-bottom: 20px solid #6d4423;
+}
+
+/* Partículas de nivel up */
+@keyframes levelUpParticle {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1) rotate(180deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.level-up-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ff6b35;
+    border-radius: 50%;
+    animation: levelUpParticle 1s ease-out forwards;
+    pointer-events: none;
+}
+
+/* Pantalla de inicio */
+.start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.start-content {
+    text-align: center;
+    padding: 30px;
+    background: rgba(139, 69, 19, 0.2);
+    border-radius: 15px;
+    border: 3px solid #8B4513;
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.5);
+}
+
+.start-content h2 {
+    color: #ff6b35;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.start-content p {
+    color: #cccccc;
+    margin-bottom: 15px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Pantalla de Game Over */
+.game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.game-over-content {
+    text-align: center;
+    padding: 30px;
+    background: rgba(139, 69, 19, 0.3);
+    border-radius: 15px;
+    border: 3px solid #8B4513;
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.5);
+    max-width: 400px;
+}
+
+.game-over-content h2 {
+    color: #ff4444;
+    margin-bottom: 20px;
+    font-size: 18px;
+    text-shadow: 2px 2px 4px #000;
+    animation: gameOverPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes gameOverPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.game-over-content p {
+    color: #cccccc;
+    margin-bottom: 15px;
+    font-size: 10px;
+}
+
+.player-name-section {
+    margin: 20px 0;
+}
+
+.player-name-section input {
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #8B4513;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    text-align: center;
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.player-name-section input:focus {
+    outline: none;
+    border-color: #ff6b35;
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+}
+
+/* Botones */
+button {
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    border: 2px solid #5D2E0A;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 1px 1px 2px #000;
+    margin: 5px;
+}
+
+button:hover {
+    background: linear-gradient(45deg, #A0522D, #CD853F);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(139, 69, 19, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(139, 69, 19, 0.6);
+}
+
+/* Instrucciones */
+.instructions {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #8B4513;
+    margin-bottom: 20px;
+}
+
+.instructions p {
+    font-size: 10px;
+    color: #cccccc;
+}
+
+.instructions span {
+    background: rgba(139, 69, 19, 0.5);
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #ff6b35;
+    border: 1px solid #8B4513;
+    margin: 0 5px;
+}
+
+/* Leaderboard */
+.leaderboard {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    border: 3px solid #8B4513;
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.5);
+}
+
+.leaderboard h3 {
+    text-align: center;
+    color: #ff6b35;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#leaderboard-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.leaderboard-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    background: rgba(139, 69, 19, 0.2);
+    border: 1px solid #8B4513;
+    border-radius: 5px;
+    font-size: 9px;
+}
+
+.leaderboard-entry:nth-child(1) {
+    background: rgba(255, 215, 0, 0.3);
+    border-color: #FFD700;
+}
+
+.leaderboard-entry:nth-child(2) {
+    background: rgba(192, 192, 192, 0.3);
+    border-color: #C0C0C0;
+}
+
+.leaderboard-entry:nth-child(3) {
+    background: rgba(205, 127, 50, 0.3);
+    border-color: #CD7F32;
+}
+
+.player-info {
+    flex: 1;
+    text-align: left;
+    color: #ffffff;
+}
+
+.score-info {
+    text-align: right;
+    color: #ff6b35;
+}
+
+.loading {
+    text-align: center;
+    color: #cccccc;
+    font-size: 10px;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-header h1 {
+        font-size: 18px;
+    }
+    
+    .score-panel {
+        gap: 10px;
+    }
+    
+    .score-item {
+        padding: 8px 12px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    button {
+        font-size: 8px;
+        padding: 10px 15px;
+    }
+    
+    .start-content, .game-over-content {
+        padding: 20px;
+    }
+    
+    .start-content h2, .game-over-content h2 {
+        font-size: 14px;
+    }
+    
+    .skeleton-preview,
+    .obstacle-preview {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .score-panel {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .score-item {
+        width: 80%;
+        text-align: center;
+    }
+};
+
+
+.loading {
+    text-align: center;
+    color: #cccccc;
+    font-size: 10px;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animaciones para elementos del juego en canvas */
+@keyframes rockfall {
+    0% { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .game-header h1 {
+        font-size: 18px;
+    }
+    
+    .score-panel {
+        gap: 10px;
+    }
+    
+    .score-item {
+        padding: 8px 12px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    button {
+        font-size: 8px;
+        padding: 10px 15px;
+    }
+    
+    .start-content, .game-over-content {
+        padding: 20px;
+    }
+    
+    .start-content h2, .game-over-content h2 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .score-panel {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .score-item {
+        width: 80%;
+        text-align: center;
+    }
+}
